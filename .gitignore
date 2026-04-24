@@ -7,7 +7,7 @@ __pycache__/
 # Actually 我還沒做這邊
 *.sqlite3
 *.sqlite
-database.sqlite
+backend/database.sqlite
 
 # 環境變數與機密
 # 還不確定這個檔案會放在哪
