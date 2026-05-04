@@ -1,28 +1,39 @@
 <template>
   <div class="page home-page">
-    <h1>The Book of Answer</h1>
+    <header class="home-header">
+      <p class="subtitle">The Book of Answer</p>
+      <h1>答案之書</h1>
+      <p class="description">
+        寫下你的問題，讓答案之書替你翻開下一頁。
+      </p>
+    </header>
 
     <div class="home-layout">
-      <aside class="sidebar">
-        <section class="panel">
+      <aside class="home-sidebar">
+        <section class="home-panel">
           <h2>熱門詢問</h2>
+
           <button
             v-for="topic in hotTopics"
             :key="topic"
-            class="topic-button"
+            class="list-button"
             @click="question = topic"
           >
             {{ topic }}
           </button>
         </section>
 
-        <section class="panel">
+        <section class="home-panel">
           <h2>歷史紀錄</h2>
-          <p v-if="historyList.length === 0">尚無紀錄</p>
+
+          <p v-if="historyList.length === 0" class="empty-text">
+            尚無紀錄
+          </p>
+
           <button
             v-for="item in historyList"
             :key="item"
-            class="history-button"
+            class="list-button history-item"
             @click="question = item"
           >
             {{ item }}
@@ -30,19 +41,30 @@
         </section>
       </aside>
 
-      <main class="question-area">
-        <h2>請寫下你的問題</h2>
+      <main class="question-card">
+        <div class="question-card-inner">
+          <h2>請寫下你的問題</h2>
+          <p>
+            可以詢問課業、感情、人際關係、未來選擇，或任何你正在猶豫的事情。
+          </p>
 
-        <textarea
-          v-model="question"
-          placeholder="例如：我今天適合開始新計畫嗎？"
-        ></textarea>
+          <textarea
+            v-model="question"
+            placeholder="例如：我今天適合開始新計畫嗎？"
+          ></textarea>
 
-        <button :disabled="loading" @click="submitQuestion">
-          {{ loading ? '尋找答案中...' : '尋求解答' }}
-        </button>
+          <button
+            class="primary-button"
+            :disabled="loading"
+            @click="submitQuestion"
+          >
+            {{ loading ? '書頁翻動中...' : '尋求解答' }}
+          </button>
 
-        <p v-if="error" class="error-text">{{ error }}</p>
+          <p v-if="error" class="error-text">
+            {{ error }}
+          </p>
+        </div>
       </main>
     </div>
   </div>
@@ -64,7 +86,8 @@ const hotTopics = [
   '我今天適合開始新計畫嗎？',
   '這件事值得繼續堅持嗎？',
   '我該主動聯絡對方嗎？',
-  '期末專案會順利嗎？'
+  '期末專案會順利嗎？',
+  '我該相信自己的直覺嗎？'
 ]
 
 const historyList = ref([])
