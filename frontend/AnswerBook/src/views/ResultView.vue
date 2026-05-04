@@ -2,15 +2,19 @@
   <div class="page">
     <h1>解答結果</h1>
 
+    <p class="question-text">
+      你的問題：{{ questionStore.question }}
+    </p>
+
     <div class="result-book">
       <section>
         <h2>解答</h2>
-        <p>答案就在你心中。</p>
+        <p>{{ questionStore.answer }}</p>
       </section>
 
       <section>
         <h2>AI 解釋</h2>
-        <p>這個答案提醒你先思考自己的真實想法。</p>
+        <p>{{ questionStore.explanation }}</p>
       </section>
     </div>
 
@@ -19,3 +23,7 @@
     </button>
   </div>
 </template>
+
+<script setup>
+import { questionStore } from '../store/questionStore'
+</script>
