@@ -40,3 +40,72 @@ input {
   border: 1px solid #8b6f47;
   background: #fffaf0;
 }
+
+.book-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.book-animation {
+  position: relative;
+  width: 320px;
+  height: 220px;
+  margin: 40px auto 20px;
+  perspective: 1000px;
+}
+
+.book-cover {
+  position: absolute;
+  width: 320px;
+  height: 220px;
+  background: #6b4f3f;
+  border: 2px solid #3a2d2d;
+  border-radius: 8px;
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.25);
+}
+
+.book-page-left,
+.book-page-right {
+  position: absolute;
+  top: 12px;
+  width: 150px;
+  height: 196px;
+  background: #fffaf0;
+  border: 1px solid #8b6f47;
+}
+
+.book-page-left {
+  left: 10px;
+  border-radius: 6px 0 0 6px;
+}
+
+.book-page-right {
+  right: 10px;
+  transform-origin: left center;
+  border-radius: 0 6px 6px 0;
+}
+
+.book-page-right.turning {
+  animation: pageTurn 2s ease-in-out forwards;
+}
+
+.book-hint {
+  margin-bottom: 20px;
+  color: #5f4a3a;
+}
+
+@keyframes pageTurn {
+  0% {
+    transform: rotateY(0deg);
+  }
+
+  50% {
+    transform: rotateY(-120deg);
+  }
+
+  100% {
+    transform: rotateY(-180deg);
+  }
+}
