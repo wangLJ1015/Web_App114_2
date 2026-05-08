@@ -15,16 +15,19 @@
 
           <button
             v-for="topic in hotTopics"
-            :key="topic"
+            :key="topic.category"
             class="list-button"
-            @click="question = topic"
+            @click="question = `我想問${topic.category}相關的事`"
           >
-            {{ topic }}
+            {{ topic.category }}
           </button>
         </section>
 
         <section class="home-panel">
           <h2>歷史紀錄</h2>
+          <p v-if="listError" class="empty-text">
+            {{ listError }}
+          </p>
 
           <p v-if="historyList.length === 0" class="empty-text">
             尚無紀錄
@@ -32,11 +35,11 @@
 
           <button
             v-for="item in historyList"
-            :key="item"
+            :key="item.history_id || item.question"
             class="list-button history-item"
-            @click="question = item"
+            @click="question = item.question"
           >
-            {{ item }}
+            {{ item.question }}
           </button>
         </section>
       </aside>
@@ -71,9 +74,9 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { askQuestion } from '../services/api'
+import { askQuestion, getHistory, getHotTopics } from '../services/api'
 import { questionStore } from '../store/questionStore'
 
 const router = useRouter()
@@ -81,16 +84,26 @@ const router = useRouter()
 const question = ref('')
 const loading = ref(false)
 const error = ref('')
+const listError = ref('')
 
-const hotTopics = [
-  '我今天適合開始新計畫嗎？',
-  '這件事值得繼續堅持嗎？',
-  '我該主動聯絡對方嗎？',
-  '期末專案會順利嗎？',
-  '我該相信自己的直覺嗎？'
-]
-
+const hotTopics = ref([])
 const historyList = ref([])
+
+async function loadHomeLists() {
+  listError.value = ''
+  try {
+    const [topicData, historyData] = await Promise.all([
+      getHotTopics(5),
+      getHistory(10)
+    ])
+    hotTopics.value = topicData
+    historyList.value = historyData
+  } catch (err) {
+    listError.value = '熱門詢問與歷史紀錄暫時無法載入'
+    hotTopics.value = []
+    historyList.value = []
+  }
+}
 
 async function submitQuestion() {
   if (question.value.trim() === '') {
@@ -111,7 +124,13 @@ async function submitQuestion() {
     questionStore.explanation = result.explanation
     questionStore.category = result.category
 
-    historyList.value.unshift(question.value)
+    historyList.value.unshift({
+      question: question.value,
+      category: result.category
+    })
+    if (historyList.value.length > 10) {
+      historyList.value = historyList.value.slice(0, 10)
+    }
 
     router.push('/book')
   } catch (err) {
@@ -121,4 +140,8 @@ async function submitQuestion() {
     questionStore.loading = false
   }
 }
+
+onMounted(() => {
+  loadHomeLists()
+})
 </script>

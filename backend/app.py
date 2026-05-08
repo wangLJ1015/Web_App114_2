@@ -28,7 +28,7 @@ def get_db_connection():
 def get_answer():
     print("RECIEVE POST")
     # 1. 接收前端傳來的資料
-    data = request.json
+    data = request.get_json(silent=True) or {}
     question = data.get('question', '').strip()
 
     # 防呆機制：如果沒有輸入問題，直接退回
@@ -81,16 +81,22 @@ def get_answer():
         conn.commit()
 
         # 6. 把做好的完整餐點端回去給前端
+        # Frontend currently expects flat keys: answer / explanation / category.
+        # Keep legacy nested payload as well for backward compatibility.
+        payload = {
+            "question_id": question_id,
+            "question": question,
+            "answer_id": answer_id,
+            "answer": answer_content,
+            "category": mock_category,
+            "explanation": mock_ai_explanation,
+            "ai_explanation": mock_ai_explanation
+        }
         return jsonify({
             "success": True,
-            "data": {
-                "question_id": question_id,
-                "question": question,
-                "answer_id": answer_id,
-                "answer": answer_content,
-                "category": mock_category,
-                "ai_explanation": mock_ai_explanation
-            }
+            "message": "ok",
+            **payload,
+            "data": payload
         }), 200
 
     except Exception as e:
@@ -100,6 +106,87 @@ def get_answer():
         
     finally:
         # 無論成功失敗，都安全關閉連線
+        conn.close()
+
+@app.route('/api/hot-topics', methods=['GET'])
+def get_hot_topics():
+    limit = request.args.get('limit', default=5, type=int)
+    if limit is None or limit <= 0:
+        limit = 5
+
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    try:
+        cursor.execute('''
+            SELECT category_name, count
+            FROM category_stats
+            ORDER BY count DESC, updated_at DESC
+            LIMIT ?
+        ''', (limit,))
+        rows = cursor.fetchall()
+
+        topics = [
+            {
+                "category": row["category_name"],
+                "count": row["count"]
+            }
+            for row in rows
+        ]
+        return jsonify({
+            "success": True,
+            "message": "ok",
+            "data": topics
+        }), 200
+    except Exception as e:
+        return jsonify({"success": False, "message": f"伺服器發生錯誤：{str(e)}"}), 500
+    finally:
+        conn.close()
+
+
+@app.route('/api/history', methods=['GET'])
+def get_history():
+    limit = request.args.get('limit', default=10, type=int)
+    if limit is None or limit <= 0:
+        limit = 10
+
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    try:
+        cursor.execute('''
+            SELECT
+                h.id AS history_id,
+                q.content AS question,
+                q.category AS category,
+                a.content AS answer,
+                h.ai_explanation AS explanation,
+                h.created_at AS created_at
+            FROM history h
+            INNER JOIN questions q ON h.question_id = q.id
+            INNER JOIN answers a ON h.answer_id = a.id
+            ORDER BY h.created_at DESC, h.id DESC
+            LIMIT ?
+        ''', (limit,))
+        rows = cursor.fetchall()
+
+        history = [
+            {
+                "history_id": row["history_id"],
+                "question": row["question"],
+                "category": row["category"],
+                "answer": row["answer"],
+                "explanation": row["explanation"],
+                "created_at": row["created_at"]
+            }
+            for row in rows
+        ]
+        return jsonify({
+            "success": True,
+            "message": "ok",
+            "data": history
+        }), 200
+    except Exception as e:
+        return jsonify({"success": False, "message": f"伺服器發生錯誤：{str(e)}"}), 500
+    finally:
         conn.close()
 
 if __name__ == '__main__':
