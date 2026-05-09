@@ -22,6 +22,26 @@ export async function askQuestion(question) {
 
   const payload = await parseApiResponse(response)
 
+  // #region agent log
+  fetch('http://127.0.0.1:7302/ingest/bb4c2105-bf65-4cef-ac0e-1e159b447927', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-Debug-Session-Id': '772e5e' },
+    body: JSON.stringify({
+      sessionId: '772e5e',
+      location: 'api.js:askQuestion',
+      message: 'answer_response_received',
+      hypothesisId: 'H4',
+      data: {
+        hasExplanation: Boolean(payload.explanation),
+        explLen: (payload.explanation || '').length,
+        explStartsFallback: String(payload.explanation || '').startsWith('目前無法取得'),
+        category: payload.category || null
+      },
+      timestamp: Date.now()
+    })
+  }).catch(() => {})
+  // #endregion
+
   return {
     question: payload.question,
     answer: payload.answer,
