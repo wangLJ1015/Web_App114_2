@@ -35,9 +35,9 @@
 
           <button
             v-for="item in historyList"
-            :key="item.history_id || item.question"
+            :key="item.id"
             class="list-button history-item"
-            @click="question = item.question"
+            @click="openHistoryItem(item)"
           >
             {{ item.question }}
           </button>
@@ -76,7 +76,8 @@
 <script setup>
 import { onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { askQuestion, getHistory, getHotTopics } from '../services/api'
+import { askQuestion, getHotTopics } from '../services/api'
+import { getRecent, prependEntry } from '../services/localHistory'
 import { questionStore } from '../store/questionStore'
 
 const router = useRouter()
@@ -89,20 +90,29 @@ const listError = ref('')
 const hotTopics = ref([])
 const historyList = ref([])
 
+function refreshLocalHistory() {
+  historyList.value = getRecent(10)
+}
+
 async function loadHomeLists() {
   listError.value = ''
+  refreshLocalHistory()
   try {
-    const [topicData, historyData] = await Promise.all([
-      getHotTopics(5),
-      getHistory(10)
-    ])
-    hotTopics.value = topicData
-    historyList.value = historyData
+    hotTopics.value = await getHotTopics(5)
   } catch (err) {
-    listError.value = '熱門詢問與歷史紀錄暫時無法載入'
+    listError.value = '熱門詢問暫時無法載入'
     hotTopics.value = []
-    historyList.value = []
   }
+}
+
+function openHistoryItem(item) {
+  question.value = ''
+  questionStore.question = item.question
+  questionStore.answer = item.answer
+  questionStore.explanation = item.explanation
+  questionStore.category = item.category
+  questionStore.error = ''
+  router.push('/result')
 }
 
 async function submitQuestion() {
@@ -124,13 +134,13 @@ async function submitQuestion() {
     questionStore.explanation = result.explanation
     questionStore.category = result.category
 
-    historyList.value.unshift({
+    prependEntry({
       question: question.value,
+      answer: result.answer,
+      explanation: result.explanation,
       category: result.category
     })
-    if (historyList.value.length > 10) {
-      historyList.value = historyList.value.slice(0, 10)
-    }
+    refreshLocalHistory()
 
     router.push('/book')
   } catch (err) {
