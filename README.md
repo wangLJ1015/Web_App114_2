@@ -31,7 +31,7 @@ Web_App114_2/
 ### 0) 先進入專案根目錄
 
 ```bash
-cd /Users/times1/Documents/NTU/IM/2-2/WAP/final_project/Web_App114_2
+cd <你的專案路徑>/Web_App114_2
 ```
 
 ### 1) 設定 Gemini API 金鑰（Backend）
@@ -39,7 +39,7 @@ cd /Users/times1/Documents/NTU/IM/2-2/WAP/final_project/Web_App114_2
 在 `backend/` 目錄建立 `.env`：
 
 ```bash
-cd /Users/times1/Documents/NTU/IM/2-2/WAP/final_project/Web_App114_2/backend
+cd <你的專案路徑>/Web_App114_2/backend
 cat > .env <<'EOF'
 GEMINI_API_KEY=your_gemini_api_key_here
 EOF
@@ -55,7 +55,7 @@ EOF
 ### 2) 啟動 Backend（開一個終端機）
 
 ```bash
-cd /Users/times1/Documents/NTU/IM/2-2/WAP/final_project/Web_App114_2/backend
+cd <你的專案路徑>/Web_App114_2/backend
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -69,7 +69,7 @@ python3 app.py
 ### 3) 啟動 Frontend（另一個終端機）
 
 ```bash
-cd /Users/times1/Documents/NTU/IM/2-2/WAP/final_project/Web_App114_2/frontend/AnswerBook
+cd <你的專案路徑>/Web_App114_2/frontend/AnswerBook
 npm install
 npm run dev
 ```
