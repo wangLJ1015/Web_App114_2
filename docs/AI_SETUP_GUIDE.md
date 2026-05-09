@@ -34,7 +34,7 @@ GEMINI_API_KEY=你的金鑰內容
 ### 後端（Backend）
 
 ```bash
-cd /Users/times1/Documents/NTU/IM/2-2/WAP/final_project/Web_App114_2/backend
+cd <你的專案路徑>/Web_App114_2/backend
 source .venv/bin/activate
 python3 app.py
 ```
@@ -44,7 +44,7 @@ python3 app.py
 ### 前端（Frontend）
 
 ```bash
-cd /Users/times1/Documents/NTU/IM/2-2/WAP/final_project/Web_App114_2/frontend/AnswerBook
+cd <你的專案路徑>/Web_App114_2/frontend/AnswerBook
 npm run dev
 ```
 
