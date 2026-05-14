@@ -27,3 +27,9 @@
 <script setup>
 import { questionStore } from '../store/questionStore'
 </script>
+
+<style scoped>
+.question-text {
+  font-size: 20px;
+}
+</style>

@@ -1,10 +1,10 @@
 <template>
   <div class="page home-page">
     <header class="home-header">
-      <p class="subtitle">The Book of Answer</p>
-      <h1>答案之書</h1>
+      <p class="subtitle">The Book of Answers</p>
+      <h1>解答之書</h1>
       <p class="description">
-        寫下你的問題，讓答案之書替你翻開下一頁。
+        寫下你的問題，讓解答之書替你指引方向...
       </p>
     </header>
 
@@ -48,7 +48,7 @@
         <div class="question-card-inner">
           <h2>請寫下你的問題</h2>
           <p>
-            可以詢問課業、感情、人際關係、未來選擇，或任何你正在猶豫的事情。
+            可以是課業、感情、人際關係、未來選擇...或任何你正在猶豫的事情
           </p>
 
           <textarea

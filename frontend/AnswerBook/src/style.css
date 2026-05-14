@@ -1,16 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&display=swap');
+
 body {
   margin: 0;
-  background: #f5f0df;
-  color: #3a2d2d;
-  font-family: Arial, "Microsoft JhengHei", sans-serif;
+  /* 設定背景圖片的路徑 */
+  background-image: url('./assets/background.jpg'); 
+  
+  /* 讓圖片填滿整個螢幕且不重複 */
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed; /* 讓背景固定，滾動時只有內容移動，更有層次感 */
+  background-repeat: no-repeat;
+
+  /* 為了防止圖片沒讀取到，保留一個深色的底色 */
+  background-color: #1a1a1a; 
+  color: #FFFAF0;
+  /* 修改字體順序，將 Noto Serif TC 放最前面 */
+  font-family: 'Noto Serif TC', serif, "Microsoft JhengHei", sans-serif;
+  transition: background 0.5s ease;
 }
 
 button {
   cursor: pointer;
   padding: 10px 18px;
-  border: 1px solid #8b6f47;
-  background: #fffaf0;
-  border-radius: 6px;
+  border: none;
+  border-radius: 8px;
+  background: #8b6f47;
+  color: #fffaf0;
+  box-shadow: 0 0 15px rgba(166, 139, 91, 0.4);
+  transition: 0.3s;
+  font-size: 16px;
+  min-width: 160px;
+}
+
+button:hover {
+  background: #a68b5b;
+  transform: translateY(-1px);
 }
 
 input {
@@ -29,16 +53,53 @@ input {
   display: flex;
   justify-content: center;
   gap: 0;
-  margin: 30px auto;
-  max-width: 700px;
+  margin: 40px auto;
+  max-width: 846px;
+  min-height: 555px;
+
+  background-image: url('./assets/book.png');
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.5));
 }
 
 .result-book section {
-  width: 50%;
+  width: 32%;
   min-height: 280px;
-  padding: 30px;
-  border: 1px solid #8b6f47;
-  background: #fffaf0;
+  padding: 40px 30px;
+  border: none;
+  background: transparent; 
+  
+  color: #3d2b1f;
+  font-family: 'Noto Serif JP', serif;
+  line-height: 1.8;
+  overflow-y: auto; 
+}
+
+
+.result-book section:first-child {
+  margin-right: 4%;
+  transform: rotate(-0.5deg);
+  font-size: 28px;
+}
+
+
+.result-book section:last-child {
+  font-size: 18px;
+  margin-left: 1%;
+  transform: rotate(0.5deg);
+}
+
+.result-book section::-webkit-scrollbar {
+  width: 5px;
+}
+.result-book section::-webkit-scrollbar-track {
+  background: transparent;
+}
+.result-book section::-webkit-scrollbar-thumb {
+  background: rgba(139, 111, 71, 0.3);
+  border-radius: 10px;
 }
 
 .book-page {
@@ -111,9 +172,12 @@ input {
 }
 
 .home-page {
-  background:
-    radial-gradient(circle at top, rgba(255, 250, 240, 0.9), rgba(245, 240, 223, 1)),
-    #f5f0df;
+  background-image: url('./assets/background.jpg'); 
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-color: #1a1a1a; 
 }
 
 .home-header {
@@ -122,20 +186,21 @@ input {
 
 .home-header .subtitle {
   margin: 0;
-  color: #8b6f47;
+  color: #FFFAF0;
   letter-spacing: 3px;
-  font-size: 14px;
+  font-size: 20px;
 }
 
 .home-header h1 {
   margin: 8px 0;
   font-size: 42px;
-  color: #3a2d2d;
+  color: #FFFAF0;
 }
 
 .home-header .description {
   margin: 0;
-  color: #6f5b4a;
+  color: #FFFAF0;
+  font-size: 16px;
 }
 
 .home-layout {
@@ -153,52 +218,61 @@ input {
   gap: 20px;
 }
 
-.home-panel {
-  background: rgba(255, 250, 240, 0.85);
-  border: 1px solid #b99b6b;
-  border-radius: 14px;
-  padding: 18px;
-  box-shadow: 0 8px 20px rgba(58, 45, 45, 0.08);
+.home-panel, .question-card {
+  background: rgba(43, 33, 26, 0.65) !important; 
+  backdrop-filter: blur(0.1px); 
+  -webkit-backdrop-filter: blur(0.1px);
+  border: 1px solid rgba(185, 155, 107, 0.6); 
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  color: #FFFAF0;
 }
 
 .home-panel h2 {
   margin: 0 0 14px;
   font-size: 20px;
-  color: #4a3528;
+  color: #FFFAF0;
 }
 
 .list-button {
   display: block;
   width: 100%;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
+  padding: 12px 15px; 
   text-align: left;
-  background: #fffaf0;
-  border: 1px solid #d2b98d;
-  color: #3a2d2d;
-  transition: 0.2s;
+  
+  background: rgba(255, 255, 255, 0.05); 
+  backdrop-filter: blur(4px);
+
+  border: 1px solid rgba(185, 155, 107, 0.4); 
+  border-radius: 8px;
+  
+  color: #FFFAF0; 
+  font-size: 15px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  font-family: 'Noto Serif TC', serif, "Microsoft JhengHei", sans-serif;
 }
 
 .list-button:hover {
-  background: #f3e5c4;
-  transform: translateY(-1px);
+  background: rgba(185, 155, 107, 0.2); 
+  border: 1px solid rgba(243, 229, 171, 0.8);
+  color: #F3E5AB; 
+  
+  transform: translateX(5px); 
+  box-shadow: 0 0 15px rgba(185, 155, 107, 0.2);
 }
+
 
 .history-item {
   font-size: 14px;
+  opacity: 0.9;
 }
 
 .empty-text {
-  color: #8b7a6a;
-  font-size: 14px;
-}
-
-.question-card {
-  min-height: 430px;
-  background: linear-gradient(135deg, #fffaf0, #f4ead1);
-  border: 1px solid #b99b6b;
-  border-radius: 18px;
-  padding: 36px;
-  box-shadow: 0 14px 35px rgba(58, 45, 45, 0.12);
+  color: #fcf5e5;
+  font-size: 15px;
 }
 
 .question-card-inner {
@@ -210,11 +284,11 @@ input {
 .question-card h2 {
   margin-top: 0;
   font-size: 28px;
-  color: #3a2d2d;
+  color: #FFFAF0;
 }
 
 .question-card p {
-  color: #6f5b4a;
+  color: #FFFAF0;
   line-height: 1.8;
 }
 
@@ -224,12 +298,14 @@ input {
   box-sizing: border-box;
   margin: 24px 0 18px;
   padding: 16px;
-  border: 1px solid #b99b6b;
+  border: 1px solid rgba(185, 155, 107, 0.6);
   border-radius: 12px;
-  background: #fffdf6;
-  color: #3a2d2d;
+  background: rgba(255, 253, 246, 0.1);
+  color: #fff;
   font-size: 16px;
   resize: vertical;
+  backdrop-filter: blur(4px);
+  font-family: 'Noto Serif TC', serif, "Microsoft JhengHei", sans-serif;
 }
 
 .question-card textarea:focus {
@@ -238,14 +314,16 @@ input {
 
 .primary-button {
   min-width: 160px;
-  background: #6b4f3f;
+  background: #8b6f47;
   color: #fffaf0;
-  border-color: #6b4f3f;
   font-size: 16px;
+  border: none;
+  transition: 0.3s;
 }
 
 .primary-button:hover {
-  background: #4a3528;
+  background: #a68b5b;
+  box-shadow: 0 0 15px rgba(166, 139, 91, 0.4);
 }
 
 .primary-button:disabled {
