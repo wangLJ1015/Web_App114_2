@@ -120,35 +120,15 @@ async function submitQuestion() {
     error.value = '請先輸入問題'
     return
   }
-
   error.value = ''
   loading.value = true
-
-  try {
-    questionStore.loading = true
-    questionStore.question = question.value
-
-    const result = await askQuestion(question.value)
-
-    questionStore.answer = result.answer
-    questionStore.explanation = result.explanation
-    questionStore.category = result.category
-
-    prependEntry({
-      question: question.value,
-      answer: result.answer,
-      explanation: result.explanation,
-      category: result.category
-    })
-    refreshLocalHistory()
-
+  
+  questionStore.question = question.value
+  questionStore.error = ''
+  
+  setTimeout(() => {
     router.push('/book')
-  } catch (err) {
-    error.value = '目前無法取得解答，請稍後再試'
-  } finally {
-    loading.value = false
-    questionStore.loading = false
-  }
+  }, 1500)
 }
 
 onMounted(() => {

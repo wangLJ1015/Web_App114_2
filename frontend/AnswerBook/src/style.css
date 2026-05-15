@@ -2,19 +2,14 @@
 
 body {
   margin: 0;
-  /* 設定背景圖片的路徑 */
   background-image: url('./assets/background.jpg'); 
-  
-  /* 讓圖片填滿整個螢幕且不重複 */
   background-size: cover;
   background-position: center;
-  background-attachment: fixed; /* 讓背景固定，滾動時只有內容移動，更有層次感 */
+  background-attachment: fixed;
   background-repeat: no-repeat;
 
-  /* 為了防止圖片沒讀取到，保留一個深色的底色 */
   background-color: #1a1a1a; 
   color: #FFFAF0;
-  /* 修改字體順序，將 Noto Serif TC 放最前面 */
   font-family: 'Noto Serif TC', serif, "Microsoft JhengHei", sans-serif;
   transition: background 0.5s ease;
 }
@@ -35,6 +30,11 @@ button {
 button:hover {
   background: #a68b5b;
   transform: translateY(-1px);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 input {
@@ -114,60 +114,93 @@ input {
   width: 320px;
   height: 220px;
   margin: 40px auto 20px;
-  perspective: 1000px;
+  perspective: 1500px;
 }
 
 .book-cover {
   position: absolute;
-  width: 320px;
-  height: 220px;
-  background: #6b4f3f;
-  border: 2px solid #3a2d2d;
+  width: 332px;
+  height: 240px;
+  background-image: url('./assets/book_2.jpg');
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
   border-radius: 8px;
-  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4); 
 }
 
-.book-page-left,
 .book-page-right {
   position: absolute;
-  top: 12px;
-  width: 150px;
-  height: 196px;
-  background: #fffaf0;
-  border: 1px solid #8b6f47;
-}
-
-.book-page-left {
-  left: 10px;
-  border-radius: 6px 0 0 6px;
-}
-
-.book-page-right {
-  right: 10px;
+  width: 147px;
+  height: 231px;
+  top: 5px;
+  right: 11.5px;
   transform-origin: left center;
-  border-radius: 0 6px 6px 0;
+  transform-style: preserve-3d;
+  transform: rotateY(0deg);
 }
 
 .book-page-right.turning {
-  animation: pageTurn 2s ease-in-out forwards;
+  animation: pageTurnContinuousTwoSided 1.0s cubic-bezier(0.25, 1, 0.5, 1) infinite;
 }
 
 .book-hint {
   margin-bottom: 20px;
-  color: #5f4a3a;
+  color: #FFFAF0;
+  padding: 12px 20px;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+  font-size: 24px;
 }
 
-@keyframes pageTurn {
+.page-front,
+.page-back {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0 6px 6px 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.page-front {
+  background-color: #fffaf0; 
+  background-image: url('./assets/page_R.png'); 
+  background-size: cover;
+  border-radius: 0 6px 6px 0;
+  z-index: 2; 
+  transform: rotateY(0deg); 
+}
+
+
+.page-back {
+  background-color: #e8dfcc; 
+  background-image: url('./assets/page_L.jpg');
+  background-size: cover;
+  border-radius: 6px 0 0 6px;
+  transform: rotateY(180deg);
+}
+
+
+@keyframes pageTurnContinuousTwoSided {
   0% {
     transform: rotateY(0deg);
   }
-
+  
   50% {
-    transform: rotateY(-120deg);
+    transform: rotateY(-90deg); 
   }
 
-  100% {
+  90% {
     transform: rotateY(-180deg);
+  }
+
+  99.9% {
+    transform: rotateY(-180deg);
+  }
+  
+  100% {
+    transform: rotateY(0deg);
   }
 }
 
