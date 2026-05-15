@@ -57,7 +57,7 @@ EOF
 ```bash
 cd <你的專案路徑>/Web_App114_2/backend
 python3 -m venv .venv
-source .venv/bin/activate
+source .venv/bin/activate (或 source .venv/Scripts/activate)
 pip install -r requirements.txt
 python3 init_db.py
 python3 seed_answer_db.py
