@@ -1,7 +1,9 @@
-import sqlite3
 import os
+import sqlite3
+from pathlib import Path
 
-DB_FILE = 'database.sqlite'
+BACKEND_DIR = Path(__file__).resolve().parent.parent
+DB_FILE = BACKEND_DIR / "database.sqlite"
 
 def seed_db():
     print("開始寫入測試用假資料 (Seed Data)...")
@@ -158,6 +160,6 @@ def seed_db():
 
 if __name__ == '__main__':
     if not os.path.exists(DB_FILE):
-        print("⚠️ 找不到資料庫檔案，請先執行 python init_db.py")
+        print("⚠️ 找不到資料庫檔案，請先執行 python3 scripts/init_db.py")
     else:
         seed_db()
