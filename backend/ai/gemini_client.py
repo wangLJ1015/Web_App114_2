@@ -21,8 +21,8 @@ logger = logging.getLogger(__name__)
 
 # 1.5 首選；2.5 已移除；2.0 仍可能因地區／專案受限，故放後備。
 MODEL_CANDIDATES = (
-    "gemini-1.5-flash",
-    "gemini-2.0-flash",
+    "gemini-3.1-flash-lite",
+    "gemini-3-flash-preview",
     "gemini-flash-latest",
 )
 

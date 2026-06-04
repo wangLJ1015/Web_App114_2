@@ -21,9 +21,8 @@ flowchart LR
 Web_App114_2/
 ├── frontend/
 │   └── AnswerBook/          # Vue 專案
-├── backend/                 # Flask API + SQLite scripts
-├── database/                # 文件/備註
-└── docs/                    # 文件
+├── backend/                 # Flask API + SQLite（database.sqlite）
+└── docs/                    # 文件（含 AI 設定說明）
 ```
 
 ## 快速開始
@@ -59,8 +58,8 @@ cd <你的專案路徑>/Web_App114_2/backend
 python3 -m venv .venv
 source .venv/bin/activate (或 source .venv/Scripts/activate)
 pip install -r requirements.txt
-python3 init_db.py
-python3 seed_answer_db.py
+python3 scripts/init_db.py
+python3 scripts/seed_answer_db.py
 python3 app.py
 ```
 
